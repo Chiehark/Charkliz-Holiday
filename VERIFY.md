@@ -1,10 +1,10 @@
 # 验证记录
 
-本记录中的时间为北京时间。基线为首个功能完整的版本 [bc600b5](https://github.com/Chiehark/Charkliz-Holiday/commit/bc600b5)，建项前没有可运行的代码。下文各轮测量按当时的网站版本记录。
+本记录中的时间为北京时间。基线“首版”是首个功能完整的版本，建项前没有可运行的代码。下文各轮测量按当时的网站版本记录，“本次发布”指 2026 年 12 月 28 日 10:13 上线的版本。仓库的早期提交已合并为一个，旧版本的读数仅作存档，无法再从本仓库重新构建。
 
 ## 本地预览的跳转边界
 
-2026 年 12 月 28 日，以 [65b8a65](https://github.com/Chiehark/Charkliz-Holiday/commit/65b8a65) 为修复前对照。旧服务会将请求路径直接写入跳转地址，对年度目录的 POST 请求也返回 301。新服务启动时从普通文件中列出所有符合 `/YYYY/index.html` 的年册，采用 [CodeQL 建议的目标白名单](https://codeql.github.com/codeql-query-help/javascript/js-server-side-unvalidated-url-redirection/)。
+2026 年 12 月 28 日，以修复前的版本为对照。旧服务会将请求路径直接写入跳转地址，对年度目录的 POST 请求也返回 301。新服务启动时从普通文件中列出所有符合 `/YYYY/index.html` 的年册，采用 [CodeQL 建议的目标白名单](https://codeql.github.com/codeql-query-help/javascript/js-server-side-unvalidated-url-redirection/)。
 
 令 `Y` 为上述四位年份的集合。对 GET 和 HEAD 请求，仅当路径为 `/y` 且 `y ∈ Y` 时才返回 301。目标由表中的 `/y/` 和 URL 解析器给出的查询串组成。前缀是一个斜杠、四位数字和一个斜杠，查询串为空或以 `?` 开头，因此主机和目标路径均不受参数影响。其他方法在查表前返回 405。
 
@@ -12,7 +12,7 @@
 
 ## 仓库自动检查
 
-[6b59dd5](https://github.com/Chiehark/Charkliz-Holiday/commit/6b59dd5) 将本地预览与浏览器测试统一到同一套 Node.js 服务。`npm run test:content` 运行 6 组无需浏览器的检查，`npm test` 再覆盖 8 组浏览器检查。[首次 GitHub Actions 运行](https://github.com/Chiehark/Charkliz-Holiday/actions/runs/52242730265) 在 Ubuntu 上的 Chromium 与 Node 22.12.0、Firefox 与 Node 24、WebKit 与 Node 26 三种组合均通过。工作流没有部署步骤。
+2026 年 12 月 28 日的一次更新将本地预览与浏览器测试统一到同一套 Node.js 服务。`npm run test:content` 运行 6 组无需浏览器的检查，`npm test` 再覆盖 8 组浏览器检查。首次 GitHub Actions 运行在 Ubuntu 上的 Chromium 与 Node 22.12.0、Firefox 与 Node 24、WebKit 与 Node 26 三种组合均通过。工作流没有部署步骤。
 
 以改动前单独解包构建的站点为对照，17 个成品文件的 SHA-256 全部相同。新增的本地服务测试并发请求首页、带版本号的资源和缺失路径，验证年度目录重定向保留查询参数，源码与目录列表无法通过预览服务直接读取。
 
@@ -31,7 +31,7 @@ BROWSER_CHANNEL=firefox node --test test/site.test.mjs
 TEST_ORIGIN=https://charkliz.com node --test test/site.test.mjs
 ```
 
-| 检查 | 网站版本 9602790 发布时的结果 |
+| 检查 | 本次发布时的结果 |
 | --- | --- |
 | Node.js 26.15.1 下的日期、内容模型和构建检查 | 5 组通过 |
 | Chrome 159、WebKit 27.2、Firefox 162 本地浏览器检查 | 每个引擎各 8 组通过 |
@@ -75,11 +75,11 @@ TEST_ORIGIN=https://charkliz.com node --test test/site.test.mjs
 
 ## 性能与规模
 
-### 本次发布 9602790
+### 本次发布
 
 沿用首版 [基准脚本](test/bench.mjs) 和下文的冷加载条件，执行 `npm run bench`。仍以 9 次的中位数比较。
 
-| 指标 | 首版 bc600b5 第一轮 | 本次发布 |
+| 指标 | 首版第一轮 | 本次发布 |
 | --- | ---: | ---: |
 | 首页最大内容绘制时间 | 484 ms | 404 ms |
 | 关闭动画，点击三周年至两帧后检查位置 | 12.7 ms | 8.6 ms |
@@ -95,7 +95,9 @@ TEST_ORIGIN=https://charkliz.com node --test test/site.test.mjs
 
 滚动坐标与理论值相差小于 1 个 CSS 像素且网址片段正确后，至少再等两次动画帧回调。确认书签高亮、祝福区顶部在书签栏下方且仍在视口中、透明度至少 95%。这是可重复的浏览器检查，不能直接测出实体屏幕的呈现时间。
 
-| 窗口与动效 | 首版 bc600b5 可读 | 上版 f79bef7 可读 | 本次 9602790 可读 | 本次坐标到位 |
+表中“上版”即下文前两轮记录中的“新版”。
+
+| 窗口与动效 | 首版可读 | 上版可读 | 本次可读 | 本次坐标到位 |
 | --- | ---: | ---: | ---: | ---: |
 | 390 × 844，正常 | 633.5 ms | 634.9 ms | 33.6 ms | 0.5 ms |
 | 1366 × 768，正常 | 565.5 ms | 566.8 ms | 33.5 ms | 0.6 ms |
@@ -104,24 +106,18 @@ TEST_ORIGIN=https://charkliz.com node --test test/site.test.mjs
 
 直接打开节日章节时跳过长距离滚动和正文渐显，插画仍然渐显。正常动效下，手机和桌面模拟视口的可读等待时间分别缩短约 94.7% 和 94.1%。减少动效时原先就能直接定位，本次读数略高。正常动效时首版的坐标到位时间为 600.1 和 532.1 毫秒。坐标的变化主要来自取消等待滚动动画，不能当作可读时间或计算性能的提升。
 
-在当前仓库运行 `npm ci` 后，`npm run bench:bookmarks` 可复测工作区。以下命令将同一份脚本用于三个版本，并输出每次的原始值。
+以下命令复测当前版本，并输出每次的原始值。
 
 ```sh
-set -eu
-root="$PWD"
-for rev in bc600b5 f79bef7 9602790
-do
-  out=$(mktemp -d)
-  git archive "$rev" | tar -x -C "$out"
-  (cd "$out" && npm ci && npm run build && node "$root/test/bookmarks.mjs")
-done
+npm ci
+npm run bench:bookmarks
 ```
 
 ### 前两轮记录
 
 使用同一台机器、同一份故事、Chrome 159.0.8154.113、1366 × 768 视口和本地静态服务器。每次采样都使用新浏览上下文，关闭缓存和动效。模拟 60 毫秒网络延迟，下行每秒 1,000,000 字节，上行每秒 500,000 字节。第一轮在各版本开发时分别测得，第二轮从三个 Git 提交重新构建，依次运行同一个基准。每轮每版取 9 次的中位数。
 
-| 指标 | 首版 bc600b5 | 上一版 3d81818 | 新版 f79bef7 |
+| 指标 | 首版 | 上一版 | 新版 |
 | --- | ---: | ---: | ---: |
 | 首页最大内容绘制时间，第一轮 | 484 ms | 456 ms | 404 ms |
 | 首页最大内容绘制时间，第二轮 | 492 ms | 448 ms | 396 ms |
@@ -146,16 +142,11 @@ done
 | 上一版 · 2 | 464、448、448、444、444、452、444、448、444 | 3.2、19.2、18.8、3.7、1.8、1.7、11.3、9.7、16.3 |
 | 新版 · 2 | 400、392、396、392、396、396、392、396、392 | 2.4、13、6.7、1.7、13.1、4.7、27.6、13.6、11.9 |
 
-### 复现第二轮
+### 复测当前版本
 
-以下命令在临时目录中分别安装依赖并测量三个版本，不会切换工作分支。浏览器版本、系统负载和帧调度会影响读数。
+以下命令按同样的冷加载条件测量当前版本。浏览器版本、系统负载和帧调度会影响读数。
 
 ```sh
-set -eu
-for rev in bc600b5 3d81818 f79bef7
-do
-  out=$(mktemp -d)
-  git archive "$rev" | tar -x -C "$out"
-  (cd "$out" && npm ci && npm run bench)
-done
+npm ci
+npm run bench
 ```

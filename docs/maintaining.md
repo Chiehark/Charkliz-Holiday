@@ -71,4 +71,4 @@ TEST_ORIGIN=https://charkliz.com node --test test/site.test.mjs
 
 线上检查比对文件字节、缓存策略、脚本限制和 404 页面。HTML 每次重新验证，`no-transform` 保持正文原样交付。图片、字体、脚本和样式表带内容版本号，更新后浏览器会请求新地址。
 
-需要回退时，在 Cloudflare 的 Workers & Pages 中进入该 Worker 的 Deployments，选中已验证的历史版本并执行 Rollback。使用与回退版本匹配的 Git 提交重新构建后复测。
+需要回退时，在 Cloudflare 的 Workers & Pages 中进入该 Worker 的 Deployments，选中已验证的历史版本并执行 Rollback。使用与回退版本匹配的 Git 提交重新构建后复测。如果列表中只有当前版本，就从可用的 Git 提交重新构建，再按上述步骤发布。
