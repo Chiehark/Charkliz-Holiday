@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 私密报告安全或隐私问题
+    url: https://github.com/Chiehark/Charkliz-Holiday/security/advisories/new
+    about: 怀疑有凭据、私人记录泄露或其他安全风险时，请在这里报告。
+  - name: 使用与交流
+    url: https://github.com/Chiehark/Charkliz-Holiday/discussions
+    about: 讨论手账的使用、改编或开发问题。

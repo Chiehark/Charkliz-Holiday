@@ -1,0 +1,16 @@
+name: 提出改进
+description: 分享一个能让手账更好读或更好维护的想法
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: 你想解决什么问题
+      description: 描述一个具体的阅读或维护场景。例子请使用虚构内容。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 希望发生什么变化
+      description: 如果已有想法，可以说明如何判断改进是否有效。

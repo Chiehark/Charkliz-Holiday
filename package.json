@@ -1,0 +1,27 @@
+{
+  "name": "charkliz-holiday",
+  "version": "1.0.0",
+  "description": "Chiehark 写给 Charkliz 的回忆手账与冬日纪念册",
+  "homepage": "https://charkliz.com/",
+  "repository": "github:Chiehark/Charkliz-Holiday",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "node src/build.mjs",
+    "start": "npm run build && node scripts/serve.mjs",
+    "test:content": "npm run build && node --test test/model.test.mjs",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "bench": "node test/bench.mjs",
+    "bench:bookmarks": "npm run build && node test/bookmarks.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@material-symbols/svg-400": "^0.51.0",
+    "fast-check": "^5.0.1",
+    "playwright": "^1.66.1"
+  }
+}

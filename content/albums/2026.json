@@ -1,0 +1,32 @@
+{
+  "year": 2026,
+  "title": "三周年的冬日礼物",
+  "subtitle": "从你的生日，到我们的新年",
+  "cover": "winter.webp",
+  "chapters": [
+    {
+      "id": "birthday", "date": "2026-12-21", "label": "生日", "art": "cake", "icon": "cake",
+      "title": "生日快乐，Charkliz",
+      "text": "今天要把第一块蛋糕留给你。蜡烛吹灭之前，悄悄许一个只属于你自己的愿望吧。不用告诉我答案，我想陪你慢慢等它实现。",
+      "action": "吹灭蜡烛", "reply": "嘘，愿望已经藏好啦。", "past": ["birthday-2025"]
+    },
+    {
+      "id": "christmas", "date": "2026-12-25", "label": "圣诞节", "art": "tree", "icon": "forest",
+      "title": "给你点亮一棵圣诞树",
+      "text": "还记得去年聊过的围巾和奶茶吗？今年我想在树下再放一个小盒子。打开它，是一个可以在冬天里用好多次的拥抱。圣诞快乐呀。",
+      "action": "点亮圣诞树", "reply": "树顶那颗星星，送给你。", "past": ["christmas-2025"]
+    },
+    {
+      "id": "anniversary", "date": "2026-12-27", "label": "纪念日", "art": "together", "icon": "favorite",
+      "title": "三周年，还是好喜欢你",
+      "text": "从 2023 年的今天，到现在，已经走过一千零九十六天。有些日子我记得很清楚，有些只剩下一点声音。可只要听到你开口，我就知道，那是我最想留住的日常。",
+      "action": "收下这个拥抱", "reply": "抱紧一点，再久一点。", "past": ["first-winter","second-winter"]
+    },
+    {
+      "id": "new-year", "date": "2027-01-01", "label": "元旦", "art": "fireworks", "icon": "celebration",
+      "title": "新的一页，留给我们",
+      "text": "新年快乐，Charkliz。想和你去看海，想让你挑第一支冰淇淋，想拍更多有我们两个人的照片。还有那些现在想不到的小事，都等我们一起写进来。",
+      "action": "放一束烟花", "reply": "愿新的一年，我们还在彼此身边。", "past": ["wish-2026"]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+name: 反馈问题
+description: 报告书签、排版、动效、无障碍或本地构建问题
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这里的内容会公开。请移除个人资料和凭据。涉及信息泄露或安全问题，请改用[私密报告](https://github.com/Chiehark/Charkliz-Holiday/security/advisories/new)。
+  - type: input
+    id: location
+    attributes:
+      label: 出现问题的页面或命令
+      placeholder: /2026/#anniversary 或 npm run build
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: 怎样重现
+      description: 请按顺序写下操作步骤、实际结果和你预期看到的结果。
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 运行环境
+      description: 浏览器和系统版本、设备方向、是否减少动效，或 Node.js 和 npm 版本。
